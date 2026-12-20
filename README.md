@@ -234,6 +234,9 @@ The Gcode is intended for a number of hobbyist projects that use a gcode control
 #### Reading from HUS:
 The HUS format requires an obscure and defunct form of compression. The EmbCompress performs this decompression. It is written from the ground up in pure python. It does not require any compiled element or dll file. It has no obfuscation and is intended to be easily understood.
 
+#### Writing SEW:
+`SewWriter` writes legacy Janome `.sew` files (up to 12 colors) with exact per-block 16-bit word counts at `0x32`, header flags at `0x1A`, `MAX_STITCH_DISTANCE`/`MAX_JUMP_DISTANCE = 127` encoding, preserved jump/color-change offsets, and perceptual `CIEDE2000` color matching against `EmbThreadSew` (indices `1..78`, skipping `0 = Unknown`).
+
 ### IO
 Starting in version 1.5.0, we no longer silently pass errors. Explicit IOErrors are raised if the writer is not supported, does not exist, or reading a file that does not exist.
 
@@ -261,6 +264,7 @@ pattern = pystitch.read_pes(file)
 pattern = pystitch.read_exp(file)
 pattern = pystitch.read_vp3(file)
 pattern = pystitch.read_jef(file)
+pattern = pystitch.read_sew(file)
 pattern = pystitch.read_xxx(file)
 pattern = pystitch.read_csv(file)
 pattern = pystitch.read_gcode(file)
@@ -300,6 +304,7 @@ pystitch.write_pes(pattern, file)
 pystitch.write_exp(pattern, file)
 pystitch.write_vp3(pattern, file)
 pystitch.write_jef(pattern, file)
+pystitch.write_sew(pattern, file)
 pystitch.write_u01(pattern, file)
 pystitch.write_svg(pattern, file)
 pystitch.write_csv(pattern, file)
