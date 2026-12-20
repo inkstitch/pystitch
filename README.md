@@ -112,6 +112,7 @@ Pystitch will write:
 * .dst (Tajima Embroidery Format)
 * .exp (Melco Expanded Embroidery Format)
 * .gcode (gcode Format, Text File)
+* .hus (Husqvarna Embroidery Format)
 * .jef (Janome Embroidery Format)
 * .pec (Brother Embroidery Format)
 * .pes (Brother Embroidery Format)

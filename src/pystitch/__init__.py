@@ -40,6 +40,7 @@ import pystitch.GcodeWriter as GcodeWriter
 import pystitch.InkstitchGcodeWriter as InkstitchGcodeWriter
 import pystitch.GtReader as GtReader
 import pystitch.HusReader as HusReader
+import pystitch.HusWriter as HusWriter
 import pystitch.InbReader as InbReader
 import pystitch.InfReader as InfReader
 import pystitch.InfWriter as InfWriter
@@ -679,6 +680,7 @@ def supported_formats():
             "mimetype": "application/x-hus",
             "category": "embroidery",
             "reader": HusReader,
+            "writer": HusWriter,
         }
     )
     yield(
@@ -844,6 +846,11 @@ def write_vp3(pattern, stream, settings=None):
 def write_jef(pattern, stream, settings=None):
     """Writes fileobject as JEF file"""
     EmbPattern.write_embroidery(JefWriter, pattern, stream, settings)
+
+
+def write_hus(pattern, stream, settings=None):
+    """Writes fileobject as HUS file"""
+    EmbPattern.write_embroidery(HusWriter, pattern, stream, settings)
 
 def write_u01(pattern, stream, settings=None):
     """Writes fileobject as U01 file"""
