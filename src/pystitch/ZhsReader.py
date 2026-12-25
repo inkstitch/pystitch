@@ -1,7 +1,7 @@
 from typing import BinaryIO
 
 from .EmbPattern import EmbPattern
-from .ReadHelper import read_int_32le, read_int_16le, read_int_8, read_int_24be, signed8
+from .ReadHelper import decode_utf8, read_int_32le, read_int_16le, read_int_8, read_int_24be, signed8
 
 
 def read_zhs_stitches(f: BinaryIO, out: EmbPattern):
@@ -82,18 +82,17 @@ def read_zhs_header(f: BinaryIO, out: EmbPattern):
         out.add_thread(read_int_24be(f))
     length = read_int_16le(f)
     b = bytearray(f.read(length))
-    thread_data = b.decode('utf8')
-    threads = thread_data.split("&$")
+    threads = b.split(b"&$")
     try:
         for i, data in enumerate(threads[1:]):
             thread = out.threadlist[i]
-            parts = data.split("&#")
+            parts = [decode_utf8(part) for part in data.split(b"&#")]
             try:
-                if len(parts[0]):
+                if parts[0]:
                     thread.chart = parts[0]
-                if len(parts[1]):
+                if parts[1]:
                     thread.description = parts[1]
-                if len(parts[2]) > 3:
+                if parts[2] and len(parts[2]) > 3:
                     thread.catalog_number = parts[2][:-2]
             except IndexError:
                 pass

@@ -95,12 +95,16 @@ def read_int_32be(stream):
     return None
 
 
-def read_string_8(stream, length):
-    byte = stream.read(length)
+def decode_utf8(data):
+    """The text, or None when it is not UTF-8 (some software writes names in a local code page)."""
     try:
-        return byte.decode("utf8")
+        return data.decode("utf8")
     except UnicodeDecodeError:
-        return None  # Must be > 128 chars.
+        return None
+
+
+def read_string_8(stream, length):
+    return decode_utf8(stream.read(length))
 
 
 def read_string_16(stream, length):
