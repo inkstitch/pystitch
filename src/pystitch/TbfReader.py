@@ -7,8 +7,9 @@ from .ReadHelper import read_int_8, read_int_24be, signed8, read_string_8
 
 def read(f: BinaryIO, out: EmbPattern, settings=None):
     f.seek(0x83, 0)
-    name = read_string_8(f, 0x10).strip()
-    out.metadata("name", name)
+    name = read_string_8(f, 0x10)
+    if name is not None:
+        out.metadata("name", name.strip())
     f.seek(0x10A, 0)
     thread_order = list(f.read(0x100))
     f.seek(0x20E, 0)

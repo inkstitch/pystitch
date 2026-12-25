@@ -2,7 +2,7 @@ from typing import BinaryIO
 
 from .EmbPattern import EmbPattern
 from .EmbThread import EmbThread
-from .ReadHelper import read_int_16be, read_int_32be
+from .ReadHelper import decode_utf8, read_int_16be, read_int_32be
 
 
 def read(f: BinaryIO, out: EmbPattern, settings=None):
@@ -24,12 +24,12 @@ def read(f: BinaryIO, out: EmbPattern, settings=None):
         for j in range(0, len(byte_data)):
             b = byte_data[j]
             if b == 0:
-                thread.description = byte_data[:j].decode("utf8")
+                thread.description = decode_utf8(byte_data[:j])
                 byte_data = byte_data[j + 1 :]
                 break
         for j in range(0, len(byte_data)):
             b = byte_data[j]
             if b == 0:
-                thread.chart = byte_data[:j].decode("utf8")
+                thread.chart = decode_utf8(byte_data[:j])
                 break
         out.add_thread(thread)
