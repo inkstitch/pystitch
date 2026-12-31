@@ -79,17 +79,17 @@ def write(pattern: EmbPattern, f: BinaryIO, settings=None):
     for x, y, command in pattern.stitches:
         command = command & COMMAND_MASK
 
+        if flip_x:
+            x = -x
+        if flip_y:
+            y = -y
+
+        # pystitch natively uses tenths of a millimeter
+        x /= 10.0
+        y /= 10.0
+
         # embroidery G-code discussion: https://github.com/inkstitch/inkstitch/issues/335
         if command == STITCH:
-            if flip_x:
-                x = -x
-            if flip_y:
-                y = -y
-
-            # pystitch natively uses tenths of a millimeter
-            x /= 10.0
-            y /= 10.0
-
             if alternate_z_value:
                 # alternates the z value between 0 and 1
                 z = next(alternate_z)
